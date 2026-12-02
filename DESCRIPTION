@@ -1,0 +1,25 @@
+Package: openmalariapexa
+Title: OpenMalaria Malaria Transmission Simulator - ModelsCloud Service
+Version: 0.1.0
+Authors@R: c(
+    person("Ramin", "Rezaeianzadeh", email = "raminrzn@student.ubc.ca",
+           role = c("aut", "cre")))
+Description: Runs the OpenMalaria individual-based simulator of malaria
+    epidemiology and control (Swiss Tropical and Public Health Institute and
+    partners; Smith et al. 2006 <doi:10.4269/ajtmh.2006.75.2_suppl.0750001>;
+    base model calibration, Smith et al. 2012 <doi:10.1371/journal.pmed.1001157>)
+    on bundled or user-supplied schema-49 scenarios. The pinned schema-49.0
+    Linux release and its GSL and Xerces-C libraries are downloaded on first
+    use and checked by SHA-256.
+License: GPL (>= 2)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Depends: R (>= 4.0.0)
+Imports: digest, jsonlite, stats, utils
+Suggests: testthat (>= 3.0.0)
+SystemRequirements: Linux x86-64 with the Ubuntu 24.04 C/C++ runtime (the
+    engine also links libicuuc.so.74 and libcurl-gnutls.so.4); internet access
+    on first use.
+Config/testthat/edition: 3
+URL: https://github.com/raminrzn/openmalariapexa

@@ -1,0 +1,14 @@
+"file","source","sha256","bytes"
+"scenarios/scenarioNoInterv.xml","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/scenarioNoInterv.xml","5272f780281ce001309632926c61c5c4467837bc570a4f0ef395fcd533ced702",12448
+"reference/outputNoInterv.txt.gz","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/expected/outputNoInterv.txt","9345c3e52da02795c9509b4416abc118f097286035c50eaa4e17ae9b5b69f7da",202099
+"reference/ctsoutNoInterv.txt.gz","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/expected/ctsoutNoInterv.txt","469d6890323cc63e76f44f552750ee64bdd14ea23ac7cecc8c4b8ef5b965bc2c",115911
+"scenarios/scenarioIRS30.xml","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/scenarioIRS30.xml","954b77323f3034f6eeb4f2163986162c6e636b0ad7897bb0cc01830250354727",14617
+"reference/outputIRS30.txt.gz","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/expected/outputIRS30.txt","cc7a23a0388265b40354ef365c08b9b8f97feb5db2d1855ca756de54f0eb9358",12445
+"reference/ctsoutIRS30.txt.gz","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/expected/ctsoutIRS30.txt","8f2ad006fc7b4bd3c22855e105ba0adefdc0ae6abaea3cfd5dcb321b543dad17",8450
+"scenarios/scenario2ITNs.xml","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/scenario2ITNs.xml","8e392071330485af3bd20dffd7ae409c84a343790c4e85e9d546b1fbffe3e195",16326
+"reference/output2ITNs.txt.gz","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/expected/output2ITNs.txt","f810f015e1e93de9c62d283128753414eae9d17392da29aa616faf4298f8f6f3",15219
+"reference/ctsout2ITNs.txt.gz","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/expected/ctsout2ITNs.txt","3dad79c3d5cb3ab887b5c092b5fc5cc715f1cd762c30ffbe14e41ee81caf2d37",12356
+"scenarios/scenarioModelNameNoOverrides.xml","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/scenarioModelNameNoOverrides.xml","223437ab95dc1ec142c562cfa0d028f25849c65fb01cf467634c2240df3979d4",16923
+"reference/outputModelNameNoOverrides.txt.gz","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/test/expected/outputModelNameNoOverrides.txt","42fecdb736f44969211ccfd32efcc8449ddda366b4019ee307964051a6ced03d",2102847
+"scenarios/example_scenario.xml","https://github.com/OpenMalaria-Org/openmalaria/releases/download/schema-49.0/openMalaria-ubuntu-24.04.tar.gz (example_scenario.xml)","c7a58e2ef986f8ac3b85a6c25498c1e5775c128335ced913bbc7bb6603ae53de",19419
+"extdata/measures.csv","https://raw.githubusercontent.com/OpenMalaria-Org/openmalaria/schema-49.0/model/mon/OutputMeasures.h (parsed)","4ad91dc95f9936b3432cd3a07d6806e2c6d982887b1fa6ccd5d7305acda7d5f7",28636
