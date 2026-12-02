@@ -35,14 +35,31 @@
 .om_sha256 <- function(path) digest::digest(file = path, algo = "sha256")
 
 .om_download <- function(urls, dest, sha256) {
+  old <- options(timeout = max(600, getOption("timeout")))
+  on.exit(options(old))
+  notes <- character(0)
   for (u in urls) {
-    ok <- tryCatch({
-      utils::download.file(u, dest, mode = "wb", quiet = TRUE)
-      TRUE
-    }, error = function(e) FALSE, warning = function(w) FALSE)
-    if (ok && file.exists(dest) && identical(.om_sha256(dest), sha256)) return(invisible(dest))
+    unlink(dest)
+    msg <- tryCatch({
+      withCallingHandlers(utils::download.file(u, dest, mode = "wb", quiet = TRUE, method = "libcurl"),
+                          warning = function(w) {
+                            notes <<- c(notes, paste0(u, ": ", conditionMessage(w)))
+                            invokeRestart("muffleWarning")
+                          })
+      NULL
+    }, error = function(e) conditionMessage(e))
+    if (!is.null(msg)) {
+      notes <- c(notes, paste0(u, ": ", msg))
+    } else if (!file.exists(dest)) {
+      notes <- c(notes, paste0(u, ": no file written"))
+    } else {
+      got <- .om_sha256(dest)
+      if (identical(got, sha256)) return(invisible(dest))
+      notes <- c(notes, paste0(u, ": ", file.size(dest), " bytes, SHA-256 ", got))
+    }
   }
-  stop("Could not download ", basename(dest), " with the expected SHA-256.", call. = FALSE)
+  stop("Could not download ", basename(dest), " with the expected SHA-256 (",
+       paste(notes, collapse = "; "), ").", call. = FALSE)
 }
 
 # Returns the raw bytes of the data.tar.* member of a .deb (an ar archive).
