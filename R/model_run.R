@@ -10,7 +10,7 @@
 #' `action` selects what to do: `"run"` (default) runs a scenario with
 #' [openmalaria_run()]; `"validate"` runs [openmalaria_validate()];
 #' `"scenarios"` lists the bundled scenarios; `"measures"` lists the survey
-#' measures.
+#' measures. An error is returned as `list(error = message)`.
 #'
 #' @param ... The input fields as named arguments, or one unnamed list.
 #' @param model_input Named list of inputs; see [openmalaria_run()].
@@ -28,12 +28,15 @@ model_run <- function(..., model_input = NULL) {
   args$action <- NULL
   if (!is.null(args$scenario)) args$scenario <- as.character(args$scenario)
   if (!is.null(args$output)) args$output <- as.character(args$output)
-  switch(action,
-         run = do.call(openmalaria_run, args),
-         validate = openmalaria_validate(),
-         scenarios = openmalaria_scenarios(),
-         measures = openmalaria_measures(),
-         stop("Unknown action '", action, "'. Use run, validate, scenarios or measures.", call. = FALSE))
+  # Errors are returned as {"error": message}: the platform otherwise reports
+  # only "status code 400", which hides problems in the scenario XML.
+  tryCatch(switch(action,
+                  run = do.call(openmalaria_run, args),
+                  validate = openmalaria_validate(),
+                  scenarios = openmalaria_scenarios(),
+                  measures = openmalaria_measures(),
+                  stop("Unknown action '", action, "'. Use run, validate, scenarios or measures.", call. = FALSE)),
+           error = function(e) list(error = conditionMessage(e)))
 }
 
 #' Example inputs

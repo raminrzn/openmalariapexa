@@ -54,5 +54,6 @@ test_that("the entry point dispatches actions", {
   expect_setequal(model_run(action = "scenarios")$scenario,
                   c("example", "no_interventions", "irs", "itns", "base_model_gvi"))
   expect_true("nUncomp" %in% model_run(list(action = "measures"))$name)
-  expect_error(model_run(action = "fly"), "Unknown action")
+  expect_match(model_run(action = "fly")$error, "Unknown action")
+  expect_match(model_run(scenario = "nope")$error, "Unknown scenario")
 })

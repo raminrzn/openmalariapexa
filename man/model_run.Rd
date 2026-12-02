@@ -18,5 +18,5 @@ See \code{\link[=openmalaria_run]{openmalaria_run()}}.
 \code{action} selects what to do: \code{"run"} (default) runs a scenario with
 \code{\link[=openmalaria_run]{openmalaria_run()}}; \code{"validate"} runs \code{\link[=openmalaria_validate]{openmalaria_validate()}};
 \code{"scenarios"} lists the bundled scenarios; \code{"measures"} lists the survey
-measures.
+measures. An error is returned as \code{list(error = message)}.
 }
