@@ -62,6 +62,18 @@
        paste(notes, collapse = "; "), ").", call. = FALSE)
 }
 
+# Uses the copy fetched at install time (inst/engine, see ./configure) when
+# it is present and matches the SHA-256; otherwise downloads.
+.om_fetch <- function(file, urls, dest, sha256) {
+  local <- system.file("engine", file, package = "openmalariapexa")
+  if (nzchar(local) && identical(.om_sha256(local), sha256)) {
+    file.copy(local, dest, overwrite = TRUE)
+    return("installed copy")
+  }
+  .om_download(urls, dest, sha256)
+  "downloaded"
+}
+
 # Returns the raw bytes of the data.tar.* member of a .deb (an ar archive).
 .om_deb_data <- function(deb) {
   con <- file(deb, "rb")
@@ -100,10 +112,12 @@
 
 #' Install or locate the OpenMalaria engine
 #'
-#' Downloads the pinned OpenMalaria schema-49.0 Linux x86-64 release and the
+#' Unpacks the pinned OpenMalaria schema-49.0 Linux x86-64 release and the
 #' GSL and Xerces-C libraries from the Ubuntu 24.04 packages into a cache
-#' folder (by default `/tmp/openmalariapexa/schema-49.0`), checking each file
-#' against its SHA-256. Later calls reuse the cache.
+#' folder (by default `/tmp/openmalariapexa/schema-49.0`). The files are
+#' fetched when the package is installed (`./configure`), or downloaded here
+#' if that failed; each is checked against its SHA-256. Later calls reuse the
+#' cache.
 #'
 #' @param dir Cache folder.
 #' @return A list with the paths of the binary, its folder (resource files and
@@ -129,14 +143,14 @@ openmalaria_engine <- function(dir = .om_cache_dir()) {
   on.exit(unlink(tmp, recursive = TRUE), add = TRUE)
   rel <- .om_engine_files$release
   tgz <- file.path(tmp, rel$file)
-  .om_download(rel$url, tgz, rel$sha256)
+  .om_fetch(rel$file, rel$url, tgz, rel$sha256)
   utils::untar(tgz, exdir = tmp, tar = "internal")
   unlink(tgz)
   for (lib in .om_engine_files$libs) {
     deb <- file.path(tmp, lib$file)
-    .om_download(c(paste0("https://launchpad.net/ubuntu/+archive/primary/+files/", lib$file),
-                   paste0("http://archive.ubuntu.com/ubuntu/pool/", lib$path, lib$file)),
-                 deb, lib$sha256)
+    .om_fetch(lib$file, c(paste0("https://launchpad.net/ubuntu/+archive/primary/+files/", lib$file),
+                          paste0("http://archive.ubuntu.com/ubuntu/pool/", lib$path, lib$file)),
+              deb, lib$sha256)
     .om_unpack_deb(deb, file.path(tmp, "libroot"))
     unlink(deb)
   }
@@ -163,14 +177,14 @@ openmalaria_engine <- function(dir = .om_cache_dir()) {
                paste0("export LD_LIBRARY_PATH=", shQuote(engine$libdir)),
                paste("exec", shQuote(engine$bin), paste(shQuote(args), collapse = " "),
                      ">", shQuote(log), "2>&1")), sc)
-  for (attempt in 1:4) {
+  for (attempt in 1:5) {
     unlink(log)
     st <- tryCatch(withCallingHandlers(system(paste("sh", shQuote(sc)), timeout = timeout),
                                        warning = function(w) invokeRestart("muffleWarning")),
                    error = function(e) -1L)
     started <- file.exists(log)
-    if (started || attempt == 4) break
-    Sys.sleep(2 * attempt)
+    if (started || attempt == 5) break
+    Sys.sleep(2^attempt)
   }
   list(status = as.integer(st), started = started,
        log = if (file.exists(log)) readLines(log, warn = FALSE) else character(0))

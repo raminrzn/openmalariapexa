@@ -14,8 +14,10 @@ A list with the paths of the binary, its folder (resource files and
 schema) and the library folder.
 }
 \description{
-Downloads the pinned OpenMalaria schema-49.0 Linux x86-64 release and the
+Unpacks the pinned OpenMalaria schema-49.0 Linux x86-64 release and the
 GSL and Xerces-C libraries from the Ubuntu 24.04 packages into a cache
-folder (by default \verb{/tmp/openmalariapexa/schema-49.0}), checking each file
-against its SHA-256. Later calls reuse the cache.
+folder (by default \verb{/tmp/openmalariapexa/schema-49.0}). The files are
+fetched when the package is installed (\code{./configure}), or downloaded here
+if that failed; each is checked against its SHA-256. Later calls reuse the
+cache.
 }

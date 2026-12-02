@@ -1,0 +1,11 @@
+#!/bin/sh
+# Fetches the pinned OpenMalaria engine files on Linux x86-64 (see tools/fetch_engine.R).
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64)
+    "${R_HOME}/bin/Rscript" tools/fetch_engine.R || echo "openmalariapexa: engine files will be downloaded at run time"
+    ;;
+  *)
+    echo "openmalariapexa: not Linux x86-64; the engine is not fetched"
+    ;;
+esac
+exit 0
