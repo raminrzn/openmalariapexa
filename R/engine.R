@@ -177,15 +177,28 @@ openmalaria_engine <- function(dir = .om_cache_dir()) {
                paste0("export LD_LIBRARY_PATH=", shQuote(engine$libdir)),
                paste("exec", shQuote(engine$bin), paste(shQuote(args), collapse = " "),
                      ">", shQuote(log), "2>&1")), sc)
+  notes <- character(0)
   for (attempt in 1:5) {
     unlink(log)
     st <- tryCatch(withCallingHandlers(system(paste("sh", shQuote(sc)), timeout = timeout),
-                                       warning = function(w) invokeRestart("muffleWarning")),
-                   error = function(e) -1L)
+                                       warning = function(w) {
+                                         notes <<- c(notes, conditionMessage(w))
+                                         invokeRestart("muffleWarning")
+                                       }),
+                   error = function(e) { notes <<- c(notes, conditionMessage(e)); -1L })
     started <- file.exists(log)
     if (started || attempt == 5) break
     Sys.sleep(2^attempt)
   }
-  list(status = as.integer(st), started = started,
+  why <- NULL
+  if (!started) {
+    # popen() reports the operating system's reason (strerror) when it fails.
+    why <- tryCatch({ system("true", intern = TRUE); "a later test command did start" },
+                    error = function(e) conditionMessage(e), warning = function(w) conditionMessage(w))
+    lim <- tryCatch(grep("Max processes", readLines("/proc/self/limits", warn = FALSE), value = TRUE),
+                    error = function(e) character(0))
+    why <- paste(c(unique(notes), why, gsub("\\s+", " ", lim)), collapse = "; ")
+  }
+  list(status = as.integer(st), started = started, why = why,
        log = if (file.exists(log)) readLines(log, warn = FALSE) else character(0))
 }

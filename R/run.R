@@ -25,7 +25,8 @@
                               "--output", "output.txt", "--ctsout", "ctsout.txt"), timeout_seconds)
   secs <- as.numeric(Sys.time() - t0, units = "secs")
   log <- r$log[nzchar(trimws(r$log))]
-  if (!r$started) stop("The engine could not be started (process limit on the server); try again.", call. = FALSE)
+  if (!r$started) stop("The engine could not be started: the server refused to create a process (",
+                       r$why, "). Try again later.", call. = FALSE)
   if (r$status == 124L) stop("The run was stopped after ", timeout_seconds, " seconds.", call. = FALSE)
   if (r$status != 0L || !file.exists(file.path(wd, "output.txt")))
     stop("OpenMalaria stopped with status ", r$status, ": ",
