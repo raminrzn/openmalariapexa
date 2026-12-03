@@ -91,7 +91,29 @@ unchanged. Scenarios with a DOCTYPE or ENTITY declaration are refused.
 The comparison logic has local tests: a file against itself, a 5e-7
 relative change (passes), a 1e-3 change (fails), and missing rows (fail).
 
-Results on the ModelsCloud executor are listed below.
+### Results on ModelsCloud
+
+Service `/resplab/openmalariapexa`, 3 Dec 2026 (commit 45f97ab):
+
+- `action = "validate"`: no_interventions, irs, itns and base_model_gvi each
+  gave an output file (and ctsout file, where the repository has one)
+  byte-identical to `test/expected/`. With seed 2, 5,418 of 18,225 baseline
+  rows changed.
+- The release example (seed 1), surveys 367–1460 (from the 2005 GVI
+  deployment), with and without its interventions:
+
+  | Measure | With | Without |
+  |---|---|---|
+  | nUncomp | 34,949 | 34,418 |
+  | nSevere | 337 | 378 |
+  | nIndDeaths | 43 | 54 |
+  | nDirDeaths | 24 | 35 |
+  | simulatedEIR | 228.6 | 302.1 |
+
+Each run starts the engine as one extra process. The executor limits its job
+user to 500 processes shared across all service containers, so when the host
+is busy a run can fail with "The engine could not be started"; trying again
+later may work.
 
 ## Running
 
@@ -114,4 +136,5 @@ Health Institute, Liverpool School of Tropical Medicine, University of Basel,
 The Kids Research Institute Australia). The bundled scenarios and expected
 outputs come from the OpenMalaria repository and release under the same
 licence. GSL is GPL-3.0-or-later and Xerces-C is Apache-2.0; both are
-downloaded at run time, not distributed with this package.
+downloaded when the package is installed (or, failing that, at run time)
+and are not in this repository.
